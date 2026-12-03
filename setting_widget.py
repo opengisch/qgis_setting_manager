@@ -75,7 +75,7 @@ class SettingWidget(QObject):
     def set_widget_from_value(self):
         if self.DEBUG:
             msg = 'setting {} with value from widget {}'.format(self.setting.name, self.setting.value())
-            QgsMessageLog.logMessage('{}:: {}'.format(self.__class__.__name__, msg), 'Setting manager', Qgis.Info)
+            QgsMessageLog.logMessage('{}:: {}'.format(self.__class__.__name__, msg), 'Setting manager', Qgis.MessageLevel.Info)
 
         reconnect = False
         if self.connected:

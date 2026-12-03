@@ -83,7 +83,7 @@ class Enum(Setting):
                 type=self.default_value.__class__
             )
             raise NameError(message)
-            self.info(message, Qgis.Warning)
+            self.info(message, Qgis.MessageLevel.Warning)
             return False
         return True
 

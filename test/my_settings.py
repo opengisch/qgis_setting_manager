@@ -101,12 +101,12 @@ class MySettings(SettingManager):
         )
 
         # enum
-        enum_qgs_combo_init = lambda widget: (widget.addItem('LayerUnits', QgsTolerance.LayerUnits),
-                                              widget.addItem('Pixels', QgsTolerance.Pixels))
+        enum_qgs_combo_init = lambda widget: (widget.addItem('LayerUnits', QgsTolerance.UnitType.LayerUnits),
+                                              widget.addItem('Pixels', QgsTolerance.UnitType.Pixels))
         enum_py_combo_init = lambda setting_widget: setting_widget.auto_populate()
 
         self.add_testing_setting(
-            Enum, 'qgs_enum', QgsTolerance.Pixels, QgsTolerance.LayerUnits,
+            Enum, 'qgs_enum', QgsTolerance.UnitType.Pixels, QgsTolerance.UnitType.LayerUnits,
             scopes=[Scope.Global], init_widget={QComboBox: enum_qgs_combo_init},
             enum_type=EnumType.QGIS
         )
