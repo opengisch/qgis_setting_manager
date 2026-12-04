@@ -142,7 +142,7 @@ class Setting():
         if self.allowed_values and value not in self.allowed_values:
             self.info('{}:: Invalid value for setting {}: {}. It should be within the list of values: {}.'
                       .format(self.plugin_name, self.name, value, self.allowed_values),
-                      Qgis.Warning)
+                      Qgis.MessageLevel.Warning)
             return False
         return True
 
@@ -199,5 +199,5 @@ class Setting():
         else:
             QSettings().remove(self.global_name())
 
-    def info(self, msg="", level=Qgis.Info):
+    def info(self, msg="", level=Qgis.MessageLevel.Info):
         QgsMessageLog.logMessage('{} {}'.format(self.__class__.__name__, msg), 'QgsSettingManager', level)

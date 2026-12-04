@@ -74,7 +74,7 @@ class Color(Setting):
         if type(value) != QColor:
             self.info('{}:: Invalid value for setting {}: {}. It must be a QColor.'
                       .format(self.plugin_name, self.name, value),
-                      Qgis.Warning)
+                      Qgis.MessageLevel.Warning)
             return False
         return True
 

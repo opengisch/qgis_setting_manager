@@ -45,7 +45,7 @@ class List(Setting):
         if value is not None and type(value) is not list:
             self.info('{}:: Invalid value for setting {}: {}. It must be a list.'
                       .format(self.plugin_name, self.name, value),
-                      Qgis.Warning)
+                      Qgis.MessageLevel.Warning)
             return False
         return True
 

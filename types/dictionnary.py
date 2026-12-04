@@ -69,7 +69,7 @@ class Dictionary(Setting):
         if value is not None and type(value) is not dict:
             self.info('{}:: Invalid value for setting {}: {}. It must be a dictionary.'
                       .format(self.plugin_name, self.name, value),
-                      Qgis.Warning)
+                      Qgis.MessageLevel.Warning)
             return False
         return True
 

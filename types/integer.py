@@ -47,7 +47,7 @@ class Integer(Setting):
         if type(value) != int and type(value) != float:
             self.info('{}:: Invalid value for setting {}: {}. It must be an integer.'
                       .format(self.plugin_name, self.name, value),
-                      Qgis.Warning)
+                      Qgis.MessageLevel.Warning)
             return False
         return True
 

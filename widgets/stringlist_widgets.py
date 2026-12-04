@@ -41,15 +41,15 @@ class ListStringListWidget(SettingWidget):
         for i in range(self.widget.count()):
             item = self.widget.item(i)
             if item.text() in value:
-                item.setCheckState(Qt.Checked)
+                item.setCheckState(Qt.CheckState.Checked)
             else:
-                item.setCheckState(Qt.Unchecked)
+                item.setCheckState(Qt.CheckState.Unchecked)
 
     def widget_value(self):
         value = []
         for i in range(self.widget.count()):
             item = self.widget.item(i)
-            if item.checkState() == Qt.Checked:
+            if item.checkState() == Qt.CheckState.Checked:
                 value.append(item.text())
         return value
 
@@ -89,20 +89,20 @@ class TableWidgetStringListWidget(SettingWidget):
     def set_widget_value(self, value):
         for r in range(self.widget.rowCount()):
             item = self.widget.item(r, self._column)
-            data = item.data(Qt.UserRole) if self._userdata else item.text()
+            data = item.data(Qt.ItemDataRole.UserRole) if self._userdata else item.text()
             if not self._invert and data in value or \
                    self._invert and data not in value:
-                item.setCheckState(Qt.Checked)
+                item.setCheckState(Qt.CheckState.Checked)
             else:
-                item.setCheckState(Qt.Unchecked)
+                item.setCheckState(Qt.CheckState.Unchecked)
 
     def widget_value(self):
         value = []
         for i in range(self.widget.rowCount()):
             item = self.widget.item(i, self._column)
-            if not self._invert and item.checkState() == Qt.Checked or \
-                   self._invert and item.checkState() == Qt.Unchecked:
-                data = item.data(Qt.UserRole) if self._userdata else item.text()
+            if not self._invert and item.checkState() == Qt.CheckState.Checked or \
+                   self._invert and item.checkState() == Qt.CheckState.Unchecked:
+                data = item.data(Qt.ItemDataRole.UserRole) if self._userdata else item.text()
                 value.append(data)
         return value
 

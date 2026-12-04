@@ -60,7 +60,7 @@ class Stringlist(Setting):
         if value is not None and type(value) not in (list, tuple):
             self.info('{}:: Invalid value for setting {}: {}. It must be a string list.'
                       .format(self.plugin_name, self.name, value),
-                      Qgis.Warning)
+                      Qgis.MessageLevel.Warning)
             return False
         return True
 
